@@ -1,16 +1,37 @@
 package com.examly.springapp.service;
-import com.examly.springapp.model.Product;
-import com.examly.springapp.repository.ProductRepo;
+
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import java.util.List;
+import com.examly.springapp.model.Product;
+import com.examly.springapp.repository.ProductRepo;
 
 @Service
 public class ProductService {
-    @Autowired private ProductRepo repo;
-    public Product addProduct(Product p) { return repo.save(p); }
-    public List<Product> getAllProducts() { return repo.findAll(); }
-    public Product getProductById(Long id) { return repo.findById(id).orElse(null); }
-    public Product updateProduct(Long id, Product p) { p.setProductId(id); return repo.save(p); }
-    public void deleteProduct(Long id) { repo.deleteById(id); }
+
+    @Autowired
+    private ProductRepo productRepo;
+
+    public Product addProduct(Product product) {
+        return productRepo.save(product);
+    }
+
+    public List<Product> getAllProducts() {
+        return productRepo.findAll();
+    }
+
+    public String deleteProduct(Long id) {
+        productRepo.deleteById(id);
+        return "Deleted successfully";
+    }
+
+    public Product updateProduct(Long id, Product product) {
+        product.setProductId(id);
+        return productRepo.save(product);
+    }
+
+    public Product getProductById(Long id) {
+        return productRepo.findById(id).orElse(null);
+    }
 }

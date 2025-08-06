@@ -1,32 +1,42 @@
 package com.examly.springapp.controller;
-import com.examly.springapp.model.Product;
-import com.examly.springapp.service.ProductService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
-@RestController @CrossOrigin
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.examly.springapp.model.Product;
+import com.examly.springapp.service.ProductService;
+
+@RestController
+@CrossOrigin(origins = "*")
 public class ProductController {
-    @Autowired private ProductService service;
+
+    @Autowired
+    private ProductService productService;
 
     @PostMapping("/addProduct")
-    public Product add(@RequestBody Product p) { return service.addProduct(p); }
+    public Product addProduct(@RequestBody Product product) {
+        return productService.addProduct(product);
+    }
 
     @GetMapping("/getAllProduct")
-    public List<Product> getAll() { return service.getAllProducts(); }
-
-    @GetMapping("/getProduct/{id}")
-    public Product getOne(@PathVariable Long id) { return service.getProductById(id); }
-
-    @PutMapping("/updateProduct/{id}")
-    public Product update(@PathVariable Long id, @RequestBody Product p) {
-        return service.updateProduct(id, p);
+    public List<Product> getAllProduct() {
+        return productService.getAllProducts();
     }
 
     @DeleteMapping("/deleteProduct/{id}")
-    public ResponseEntity<String> delete(@PathVariable Long id) {
-        service.deleteProduct(id);
-        return ResponseEntity.ok("Deleted successfully");
+    public String deleteProduct(@PathVariable Long id) {
+        return productService.deleteProduct(id);
+    }
+
+    @PutMapping("/updateProduct/{id}")
+    public Product updateProduct(@PathVariable Long id, @RequestBody Product product) {
+        return productService.updateProduct(id, product);
+    }
+
+    @GetMapping("/getProduct/{id}")
+    public Product getProduct(@PathVariable Long id) {
+        return productService.getProductById(id);
     }
 }

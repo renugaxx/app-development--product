@@ -1,5 +1,7 @@
 package com.examly.springapp.repository;
-import com.examly.springapp.model.Product;
-import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface ProductRepo extends JpaRepository<Product, Long> {}
+import org.springframework.data.jpa.repository.JpaRepository;
+import com.examly.springapp.model.Product;
+
+public interface ProductRepo extends JpaRepository<Product, Long> {
+}
