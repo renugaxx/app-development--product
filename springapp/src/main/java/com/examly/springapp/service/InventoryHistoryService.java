@@ -11,22 +11,27 @@ import java.util.List;
 public class InventoryHistoryService {
 
     @Autowired
-    private InventoryHistoryRepo repository;
+    private InventoryHistoryRepo inventoryHistoryRepo;
 
-    public InventoryHistory create(InventoryHistory history) {
-        history.setTimestamp(java.time.LocalDateTime.now());
-        return repository.save(history);
+    public InventoryHistory addInventoryHistory(InventoryHistory history) {
+        return inventoryHistoryRepo.save(history);
     }
 
     public List<InventoryHistory> getAll() {
-        return repository.findAll();
+        return inventoryHistoryRepo.findAll();
     }
 
-    public InventoryHistory getById(Long id) {
-        return repository.findById(id).orElse(null);
+    public InventoryHistory get(Long id) {
+        return inventoryHistoryRepo.findById(id).orElse(null);
     }
 
-    public void delete(Long id) {
-        repository.deleteById(id);
+    public InventoryHistory update(Long id, InventoryHistory history) {
+        history.setId(id);
+        return inventoryHistoryRepo.save(history);
+    }
+
+    public String delete(Long id) {
+        inventoryHistoryRepo.deleteById(id);
+        return "Deleted successfully";
     }
 }

@@ -1,21 +1,21 @@
 package com.examly.springapp.model;
 
-import lombok.*;
 import javax.persistence.*;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import lombok.*;
 
 @Entity
 @Data
-@NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "inventory_history")
+@NoArgsConstructor
 public class InventoryHistory {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private int adjustmentAmount;
-
-    private LocalDateTime timestamp;
+    private Long productId;
+    private int quantityChanged;
+    private LocalDate changeDate;
+    private String changeReason;
 }

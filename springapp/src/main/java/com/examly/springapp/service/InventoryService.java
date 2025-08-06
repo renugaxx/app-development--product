@@ -13,39 +13,25 @@ public class InventoryService {
     @Autowired
     private InventoryRepo inventoryRepo;
 
-    // CREATE
-    public Inventory createInventory(Inventory inventory) {
+    public Inventory addInventory(Inventory inventory) {
         return inventoryRepo.save(inventory);
     }
 
-    // READ ALL
-    public List<Inventory> getAllInventory() {
+    public List<Inventory> getAllInventories() {
         return inventoryRepo.findAll();
     }
 
-    // READ BY ID
     public Inventory getInventory(Long id) {
-        return inventoryRepo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Inventory with ID " + id + " not found"));
+        return inventoryRepo.findById(id).orElse(null);
     }
 
-    // UPDATE
-    public Inventory updateInventory(Long id, Inventory updatedInventory) {
-        Inventory existing = inventoryRepo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Inventory with ID " + id + " not found"));
-
-        existing.setStockLevel(updatedInventory.getStockLevel());
-        existing.setMinStockLevel(updatedInventory.getMinStockLevel());
-        existing.setProductId(updatedInventory.getProductId());
-
-        return inventoryRepo.save(existing);
+    public Inventory updateInventory(Long id, Inventory inventory) {
+        inventory.setId(id);
+        return inventoryRepo.save(inventory);
     }
 
-    // DELETE
-    public void deleteInventory(Long id) {
-        if (!inventoryRepo.existsById(id)) {
-            throw new RuntimeException("Inventory with ID " + id + " not found");
-        }
+    public String deleteInventory(Long id) {
         inventoryRepo.deleteById(id);
+        return "Deleted successfully";
     }
 }

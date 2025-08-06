@@ -1,48 +1,33 @@
 package com.examly.springapp.controller;
-
 import com.examly.springapp.model.User;
 import com.examly.springapp.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
-@CrossOrigin
-@RestController
+@RestController @CrossOrigin
 @RequestMapping("/api/users")
 public class Usercontroller {
+    @Autowired private UserService userService;
 
-    @Autowired
-    private UserService userService;
-
-    // CREATE
     @PostMapping("/add")
-    public User createUser(@RequestBody User user) {
-        return userService.createUser(user);
-    }
+    public User add(@RequestBody User u) { return userService.addUser(u); }
 
-    // READ ALL
-    @GetMapping
-    public List<User> getAllUsers() {
-        return userService.getAllUsers();
-    }
+    @GetMapping("/all")
+    public List<User> getAll() { return userService.getAllUsers(); }
 
-    // READ BY ID
-    @GetMapping("/getid/{id}")
-    public User getUserById(@PathVariable Long id) {
-        return userService.getUserById(id);
-    }
+    @GetMapping("/{id}")
+    public User getById(@PathVariable Long id) { return userService.getUserById(id); }
 
-    // UPDATE
     @PutMapping("/update/{id}")
-    public User updateUser(@PathVariable Long id, @RequestBody User updatedUser) {
-        return userService.updateUser(id, updatedUser);
+    public User update(@PathVariable Long id, @RequestBody User u) {
+        return userService.updateUser(id, u);
     }
 
-    // DELETE
     @DeleteMapping("/delete/{id}")
-    public String deleteUser(@PathVariable Long id) {
+    public ResponseEntity<String> delete(@PathVariable Long id) {
         userService.deleteUser(id);
-        return("deleted Successfully");
+        return ResponseEntity.ok("Deleted successfully");
     }
 }

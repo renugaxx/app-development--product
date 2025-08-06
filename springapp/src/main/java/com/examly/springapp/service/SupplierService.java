@@ -11,34 +11,27 @@ import java.util.List;
 public class SupplierService {
 
     @Autowired
-    private SupplierRepo supplierRepository;
+    private SupplierRepo supplierRepo;
 
-    public Supplier createSupplier(Supplier supplier) {
-        return supplierRepository.save(supplier);
-    }
-
-    public Supplier getSupplier(Long id) {
-        return supplierRepository.findById(id).orElse(null);
+    public Supplier addSupplier(Supplier supplier) {
+        return supplierRepo.save(supplier);
     }
 
     public List<Supplier> getAllSuppliers() {
-        return supplierRepository.findAll();
+        return supplierRepo.findAll();
     }
 
-    public Supplier updateSupplier(Long id, Supplier updated) {
-        Supplier supplier = getSupplier(id);
-        if (supplier != null) {
-            supplier.setName(updated.getName());
-            supplier.setContactPerson(updated.getContactPerson());
-            supplier.setEmail(updated.getEmail());
-            supplier.setPhoneNumber(updated.getPhoneNumber());
-            return supplierRepository.save(supplier);
-        }
-        return null;
+    public Supplier getSupplier(Long id) {
+        return supplierRepo.findById(id).orElse(null);
+    }
+
+    public Supplier updateSupplier(Long id, Supplier supplier) {
+        supplier.setId(id);
+        return supplierRepo.save(supplier);
     }
 
     public String deleteSupplier(Long id) {
-        supplierRepository.deleteById(id);
-        return("Supplier Deleted successfully");
+        supplierRepo.deleteById(id);
+        return "Deleted successfully";
     }
 }

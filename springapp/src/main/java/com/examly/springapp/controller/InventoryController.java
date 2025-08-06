@@ -1,42 +1,42 @@
 package com.examly.springapp.controller;
+
 import com.examly.springapp.model.Inventory;
 import com.examly.springapp.service.InventoryService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
-@CrossOrigin("*")
+
+@CrossOrigin(origins = "*")
 @RestController
-@RequestMapping("/api/inventory")
+@RequestMapping("/inventory")
 public class InventoryController {
 
     @Autowired
     private InventoryService inventoryService;
 
     @PostMapping("/add")
-    public ResponseEntity<Inventory> addInventory(@RequestBody Inventory inventory) {
-        return ResponseEntity.ok(inventoryService.createInventory(inventory));
+    public Inventory add(@RequestBody Inventory inventory) {
+        return inventoryService.addInventory(inventory);
     }
 
-    @GetMapping
-    public ResponseEntity<List<Inventory>> getAllInventory() {
-        return ResponseEntity.ok(inventoryService.getAllInventory());
+    @GetMapping("/all")
+    public List<Inventory> getAll() {
+        return inventoryService.getAllInventories();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Inventory> getInventory(@PathVariable Long id) {
-        return ResponseEntity.ok(inventoryService.getInventory(id));
+    public Inventory get(@PathVariable Long id) {
+        return inventoryService.getInventory(id);
     }
 
-    @PutMapping("update/{id}")
-    public ResponseEntity<Inventory> updateInventory(@PathVariable Long id, @RequestBody Inventory inventory) {
-        return ResponseEntity.ok(inventoryService.updateInventory(id, inventory));
+    @PutMapping("/update/{id}")
+    public Inventory update(@PathVariable Long id, @RequestBody Inventory inventory) {
+        return inventoryService.updateInventory(id, inventory);
     }
 
-    @DeleteMapping("delete/{id}")
-    public ResponseEntity<String> deleteInventory(@PathVariable Long id) {
-    inventoryService.deleteInventory(id);
-    return ResponseEntity.ok("Inventory deleted successfully");
-}
-
+    @DeleteMapping("/delete/{id}")
+    public String delete(@PathVariable Long id) {
+        return inventoryService.deleteInventory(id);
+    }
 }

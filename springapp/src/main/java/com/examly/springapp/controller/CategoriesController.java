@@ -1,48 +1,33 @@
 package com.examly.springapp.controller;
-
 import com.examly.springapp.model.Categories;
 import com.examly.springapp.service.CategoriesService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
-@CrossOrigin
-@RestController
+@RestController @CrossOrigin
 @RequestMapping("/api/categories")
 public class CategoriesController {
-
-    @Autowired
-    private CategoriesService categoryService;
+    @Autowired private CategoriesService service;
 
     @PostMapping("/add")
-    public Categories addCategory(@RequestBody Categories category) {
-        return categoryService.addCategory(category);
-    }
+    public Categories add(@RequestBody Categories c) { return service.createCategory(c); }
 
     @GetMapping
-    public List<Categories> getAllCategories() {
-        return categoryService.getAllCategories();
-    }
+    public List<Categories> all() { return service.getAllCategories(); }
 
     @GetMapping("/{id}")
-    public Categories getCategoryById(@PathVariable Long id) {
-        return categoryService.getCategoryById(id);
-    }
+    public Categories getOne(@PathVariable Long id) { return service.getCategoryById(id); }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<Categories> updateCategory(@PathVariable Long id, @RequestBody Categories category) {
-        Categories updated = categoryService.updateCategory(id, category);
-        if (updated != null) {
-            return ResponseEntity.ok(updated);
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+    public Categories update(@PathVariable Long id, @RequestBody Categories c) {
+        return service.updateCategory(id, c);
     }
+
     @DeleteMapping("/delete/{id}")
-    public String deleteCategory(@PathVariable Long id) {
-        categoryService.deleteCategory(id);
-        return("deleted successfully");
+    public ResponseEntity<String> delete(@PathVariable Long id) {
+        service.deleteCategory(id);
+        return ResponseEntity.ok("Deleted successfully");
     }
 }

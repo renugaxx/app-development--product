@@ -1,15 +1,11 @@
 package com.examly.springapp.model;
 import javax.persistence.*;
 import lombok.*;
-@Entity
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
-@Table(name = "categories")
+
+@Entity @Data @NoArgsConstructor @AllArgsConstructor
 public class Categories {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(unique = true, nullable = false)
+    @Column(unique=true, nullable=false)
     private String name;
 }

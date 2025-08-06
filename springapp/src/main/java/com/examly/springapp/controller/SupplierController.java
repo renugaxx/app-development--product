@@ -3,44 +3,40 @@ package com.examly.springapp.controller;
 import com.examly.springapp.model.Supplier;
 import com.examly.springapp.service.SupplierService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@CrossOrigin("*")
+@CrossOrigin(origins = "*")
 @RestController
-@RequestMapping("/api/suppliers")
+@RequestMapping("/supplier")
 public class SupplierController {
 
     @Autowired
     private SupplierService supplierService;
 
     @PostMapping("/add")
-    public ResponseEntity<Supplier> addSupplier(@RequestBody Supplier supplier) {
-        return ResponseEntity.ok(supplierService.createSupplier(supplier));
+    public Supplier add(@RequestBody Supplier supplier) {
+        return supplierService.addSupplier(supplier);
     }
 
-    @GetMapping
-    public ResponseEntity<List<Supplier>> getAllSuppliers() {
-        return ResponseEntity.ok(supplierService.getAllSuppliers());
+    @GetMapping("/all")
+    public List<Supplier> getAll() {
+        return supplierService.getAllSuppliers();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Supplier> getSupplier(@PathVariable Long id) {
-        return ResponseEntity.ok(supplierService.getSupplier(id));
+    public Supplier get(@PathVariable Long id) {
+        return supplierService.getSupplier(id);
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<Supplier> updateSupplier(@PathVariable Long id, @RequestBody Supplier supplier) {
-    return ResponseEntity.ok(supplierService.updateSupplier(id, supplier));
+    public Supplier update(@PathVariable Long id, @RequestBody Supplier supplier) {
+        return supplierService.updateSupplier(id, supplier);
     }
 
-
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<String> deleteSupplier(@PathVariable Long id) {
-    supplierService.deleteSupplier(id);
-    return ResponseEntity.ok("Supplier deleted successfully");
-}
-
+    public String delete(@PathVariable Long id) {
+        return supplierService.deleteSupplier(id);
+    }
 }
