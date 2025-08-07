@@ -1,7 +1,10 @@
 package com.examly.springapp.model;
 import javax.persistence.*;
 import lombok.*;
-@Entity @Data @NoArgsConstructor @AllArgsConstructor
+@Entity
+@Data 
+@NoArgsConstructor 
+@AllArgsConstructor
 public class User {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long userId;

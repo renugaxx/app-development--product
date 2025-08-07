@@ -10,32 +10,33 @@ import com.examly.springapp.service.ProductService;
 
 @RestController
 @CrossOrigin(origins = "*")
+@RequestMapping("/products")
 public class ProductController {
 
     @Autowired
     private ProductService productService;
 
-    @PostMapping("/addProduct")
+    @PostMapping("/add")
     public Product addProduct(@RequestBody Product product) {
         return productService.addProduct(product);
     }
 
-    @GetMapping("/getAllProduct")
+    @GetMapping("/all")
     public List<Product> getAllProduct() {
         return productService.getAllProducts();
     }
 
-    @DeleteMapping("/deleteProduct/{id}")
+    @DeleteMapping("/delete/{id}")
     public String deleteProduct(@PathVariable Long id) {
         return productService.deleteProduct(id);
     }
 
-    @PutMapping("/updateProduct/{id}")
+    @PutMapping("/update/{id}")
     public Product updateProduct(@PathVariable Long id, @RequestBody Product product) {
         return productService.updateProduct(id, product);
     }
 
-    @GetMapping("/getProduct/{id}")
+    @GetMapping("/{id}")
     public Product getProduct(@PathVariable Long id) {
         return productService.getProductById(id);
     }
