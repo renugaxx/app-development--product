@@ -34,4 +34,12 @@ public class ProductService {
     public Product getProductById(Long id) {
         return productRepo.findById(id).orElse(null);
     }
+    public List<Product> findByQuantityLessThan(int quantity) {
+    return productRepo.findByProductQuantityLessThan(quantity);
+}
+
+    public List<Product> getLowStockProducts() {
+        return findByQuantityLessThan(10); // Example threshold for low stock
+    }
+
 }

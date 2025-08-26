@@ -1,10 +1,12 @@
 package com.examly.springapp.model;
-
+import lombok.Getter;
+import lombok.Setter;
 import javax.persistence.*;
 import lombok.*;
-
 @Entity
 @Data
+@Setter
+@Getter
 @AllArgsConstructor
 @NoArgsConstructor
 public class Supplier {
@@ -17,4 +19,5 @@ public class Supplier {
     private String contactPerson;
     private String email;
     private String phoneNumber;
+     
 }

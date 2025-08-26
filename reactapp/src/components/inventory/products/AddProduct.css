@@ -1,0 +1,98 @@
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-product {
+  max-width: 440px;
+  margin: 48px auto;
+  padding: 36px 32px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 22px;
+  box-shadow: 0 12px 32px rgba(30,60,114,0.12), 0 1.5px 8px rgba(0,0,0,0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(200,220,255,0.18);
+}
+
+.add-product h2 {
+  text-align: center;
+  margin-bottom: 26px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  font-size: 2rem;
+  text-shadow: 0 2px 8px rgba(30,60,114,0.08);
+  background: linear-gradient(90deg, #00bfae 0%, #7f5af0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.add-product form {
+  display: flex;
+  flex-direction: column;
+}
+
+.add-product form div {
+  margin-bottom: 1.2rem;
+}
+
+.add-product label {
+  font-weight: 600;
+  color: #1e3c72;
+  margin-bottom: 7px;
+  display: block;
+  font-size: 1rem;
+}
+
+.add-product input,
+.add-product textarea,
+.add-product select {
+  padding: 12px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 16px;
+  background: rgba(247,250,252,0.85);
+  transition: border 0.2s, box-shadow 0.2s;
+  margin-bottom: 4px;
+  box-shadow: 0 1px 4px rgba(30,60,114,0.04);
+}
+
+.add-product input:focus,
+.add-product textarea:focus,
+.add-product select:focus {
+  border-color: #2a5298;
+  box-shadow: 0 0 0 2px #e0eafc;
+  outline: none;
+}
+
+.add-product p {
+  color: #00bfae;
+  margin: 0.25rem 0;
+  font-size: 15px;
+}
+
+.add-product button {
+  background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+  color: #fff;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 17px;
+  cursor: pointer;
+  margin-top: 12px;
+  box-shadow: 0 2px 12px rgba(30,60,114,0.14);
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.add-product button:hover {
+  background: linear-gradient(90deg, #2a5298 0%, #1e3c72 100%);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 4px 16px rgba(30,60,114,0.18);
+}

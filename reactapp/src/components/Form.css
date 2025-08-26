@@ -1,0 +1,125 @@
+
+.form-wrap {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+/* Page title */
+.page-title {
+  text-align: center;
+  color: #0a3d62;
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+/* Form card styling */
+.form-card {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 18px;
+  padding: 30px 40px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: box-shadow 0.3s ease;
+}
+
+.form-card:hover {
+  box-shadow: 0 12px 48px rgba(31, 38, 135, 0.5);
+}
+
+/* Form fields layout */
+.field {
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #1e3799;
+  font-size: 1.1rem;
+  user-select: none;
+}
+
+/* Inputs and selects styling */
+input[type="text"],
+input[type="date"],
+select {
+  padding: 10px 14px;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: 1.5px solid #a1a1a1;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  outline: none;
+  background: rgba(255, 255, 255, 0.85);
+  color: #222;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus {
+  border-color: #3867d6;
+  box-shadow: 0 0 8px rgba(56, 103, 214, 0.6);
+}
+
+/* Error message styling */
+.err {
+  color: #dc3545;
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  user-select: none;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Button Styling */
+.btn-primary {
+  width: 100%;
+  padding: 12px 20px;
+  background-color: #3867d6;
+  border: none;
+  color: white;
+  font-weight: 700;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 14px;
+  box-shadow: 0 5px 15px rgba(56, 103, 214, 0.5);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+}
+
+.btn-primary:hover {
+  background-color: #2749ab;
+  box-shadow: 0 8px 24px rgba(39, 73, 171, 0.7);
+}
+
+/* Toast style */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #18dcff;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 40px;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 8px 20px rgba(24, 220, 255, 0.7);
+  animation: slideInOut 2s forwards;
+  z-index: 1000;
+}
+
+/* Animations */
+@keyframes slideInOut {
+  0% { opacity: 0; transform: translateX(100%) }
+  10%, 90% { opacity: 1; transform: translateX(0) }
+  100% { opacity: 0; transform: translateX(100%) }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}

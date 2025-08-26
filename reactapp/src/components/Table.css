@@ -1,0 +1,13 @@
+.table-wrap{max-width:1200px; margin:0 auto;}
+.table-card{overflow:auto;}
+.nice-table{
+  width:100%; border-collapse:separate; border-spacing:0;
+  font-weight:600; min-width:760px;
+}
+.nice-table thead th{
+  position:sticky; top:0; z-index:1; text-align:left; padding:14px;
+  color:#0b1021; background:linear-gradient(90deg,#dbeafe,#f3e8ff);
+}
+.nice-table tbody td{padding:14px; background:#ffffffd9; border-bottom:1px solid #e5e7eb;}
+.nice-table tbody tr:hover td{background:#f8fafc}
+.empty{opacity:.7; text-align:center}

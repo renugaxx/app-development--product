@@ -1,10 +1,11 @@
 package com.examly.springapp.model;
-
 import javax.persistence.*;
 import lombok.*;
 
 @Entity
 @Data
+@Setter
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
 public class Product {
@@ -19,4 +20,23 @@ public class Product {
     private String manufactureDate;
     private String productType;
     private String lastSuppliedTo;
+     private Integer productQuantity;
+    @ElementCollection private java.util.List<String> imagePaths; // stored file paths
+     @ElementCollection private java.util.List<String> variants;   // e.g., "Size:M", "Color:Red", ...
+     private String qrCodePath; 
+     private Double price;
+     
+     
+     
+    // Relationships
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private Categories category;
+
+    @ManyToOne
+    @JoinColumn(name = "supplier_id")
+    private Supplier supplier;
+
+    private String description;
+    private Integer stock;
 }

@@ -26,7 +26,7 @@ public class InventoryHistoryService {
     }
 
     public InventoryHistory update(Long id, InventoryHistory history) {
-        history.setId(id);
+        // history.setId(id);
         return inventoryHistoryRepo.save(history);
     }
 

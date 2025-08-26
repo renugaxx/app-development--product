@@ -19,9 +19,27 @@ public class UserService {
          return userRepo.findById(id).orElse(null); 
         }
     public User updateUser(Long id, User u) { 
-        u.setUserId(id); return userRepo.save(u); 
+        // u.setUserId(id); 
+        return userRepo.save(u); 
     }
     public void deleteUser(Long id) { 
-        userRepo.deleteById(id); 
+        userRepo.deleteById(id);
+
     }
+    // private BCryptPasswordEncoder passwordEncoder;  // Injected from AppConfig
+
+    public User registerUser(User user) {
+        // Hash the password before saving
+        String encodedPassword = user.getPassword();//passwordEncoder.encode();
+        user.setPassword(encodedPassword);
+
+        return userRepo.save(user);
+    }
+
+    public User findByUsernameOrEmailAndRole(String usernameOrEmail, String role) {
+        return userRepo.findByUsernameAndRole(usernameOrEmail, role)
+                .orElseGet(() -> userRepo.findByEmailAndRole(usernameOrEmail, role).orElse(null));
+    }
+
+    
 }

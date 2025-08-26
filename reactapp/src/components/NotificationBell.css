@@ -1,0 +1,71 @@
+.notification-bell {
+  position: relative;
+  display: inline-block;
+}
+
+.bell-btn {
+  position: relative;
+  font-size: 22px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  color: white;
+  transition: transform 0.2s;
+}
+
+.bell-btn:hover {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #ef4444;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 6px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.notification-dropdown {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  width: 260px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  padding: 10px;
+  z-index: 100;
+  animation: slideDown 0.3s ease;
+}
+
+.notification-item {
+  background: #f9fafb;
+  margin: 6px 0;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  transition: background 0.2s;
+}
+
+.notification-item:hover {
+  background: #e0f2fe;
+}
+
+.empty {
+  text-align: center;
+  font-size: 14px;
+  color: #999;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

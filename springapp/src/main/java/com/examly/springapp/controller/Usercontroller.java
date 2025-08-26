@@ -6,16 +6,19 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-@RestController @CrossOrigin
-@RequestMapping("/api/users")
+@CrossOrigin(origins = "http://localhost:3000")
+@RestController 
+
+@RequestMapping("/users")
 public class Usercontroller {
     @Autowired private UserService userService;
 
-    @PostMapping("/add")
-    public User add(@RequestBody User u) { return userService.addUser(u); }
-
     @GetMapping("/all")
     public List<User> getAll() { return userService.getAllUsers(); }
+     @PostMapping("/add")
+     public User add(@RequestBody User u) {
+    return userService.addUser(u);
+}
 
     @GetMapping("/{id}")
     public User getById(@PathVariable Long id) { return userService.getUserById(id); }

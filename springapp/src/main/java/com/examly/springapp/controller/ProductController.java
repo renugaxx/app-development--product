@@ -8,13 +8,18 @@ import org.springframework.web.bind.annotation.*;
 import com.examly.springapp.model.Product;
 import com.examly.springapp.service.ProductService;
 
+
+@CrossOrigin(origins = {"http://localhost:3000"})
 @RestController
-@CrossOrigin(origins = "*")
 @RequestMapping("/products")
 public class ProductController {
 
     @Autowired
     private ProductService productService;
+    @GetMapping("/lowStock")
+     public List<Product> getLowStockProducts() {
+    return productService.getLowStockProducts();
+   }
 
     @PostMapping("/add")
     public Product addProduct(@RequestBody Product product) {

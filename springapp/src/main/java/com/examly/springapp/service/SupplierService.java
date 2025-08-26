@@ -26,7 +26,7 @@ public class SupplierService {
     }
 
     public Supplier updateSupplier(Long id, Supplier supplier) {
-        supplier.setId(id);
+        // supplier.setId(id);
         return supplierRepo.save(supplier);
     }
 

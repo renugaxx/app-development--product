@@ -12,7 +12,8 @@ public class CategoriesService {
     public List<Categories> getAllCategories() { return repo.findAll(); }
     public Categories getCategoryById(Long id) { return repo.findById(id).orElse(null); }
     public Categories updateCategory(Long id, Categories c) {
-        c.setId(id); return repo.save(c);
+        // c.setId(id);
+         return repo.save(c);
     }
     public void deleteCategory(Long id) { repo.deleteById(id); }
 }
